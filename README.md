@@ -2,6 +2,8 @@
 
 Aplicación de escritorio portátil para planificar, controlar y documentar proyectos. ProjectHub reúne la ficha del proyecto, programación, costos, valor ganado, riesgos, cambios, entregables y notas en una sola interfaz. Esta distribución para Windows se ejecuta desde una carpeta extraída: no instala componentes ni requiere permisos de administrador.
 
+<img width="1966" height="1002" alt="image" src="https://github.com/user-attachments/assets/8a50b7b5-0d97-442e-8b32-5564e445a7dc" />
+
 ## Descarga y uso en Windows
 
 1. Descarga el archivo `ProjectHub_V1.0_Windows_Portable.zip` desde la sección **Releases** y extrae todo su contenido a una carpeta escribible. No ejecutes el programa directamente dentro del ZIP.
@@ -57,6 +59,8 @@ npm run build:win
 ```
 
 El ejecutable y sus recursos se generan en `dist/ProjectHub-win32-x64/`. La salida se puede copiar a una carpeta y comprimir para distribuirla sin instalador.
+
+<img width="1916" height="1000" alt="image" src="https://github.com/user-attachments/assets/6aabb663-837f-4105-9dcf-f823dfce04b6" />
 
 ## Licencia
 
