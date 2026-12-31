@@ -17,7 +17,8 @@ for local in ('./vendor/chart.umd.js', './vendor/chartjs-plugin-annotation.min.j
               './vendor/jspdf.umd.min.js', './vendor/xlsx.full.min.js'):
     if local not in html:
         raise SystemExit(f'La aplicación no referencia la biblioteca local esperada: {local}')
-if 'https://cdn.' in html or 'cdnjs.cloudflare.com' in html:
+code = html + (APP / 'app.js').read_text(encoding='utf-8') + (APP / 'styles.css').read_text(encoding='utf-8')
+if 'https://cdn.' in code or 'cdnjs.cloudflare.com' in code:
     raise SystemExit('Quedaron llamadas a CDN en el HTML de la aplicación.')
 
 VENDOR.mkdir(parents=True, exist_ok=True)
