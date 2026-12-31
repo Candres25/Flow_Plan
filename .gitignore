@@ -1,6 +1,0 @@
-node_modules/
-dist/
-*_Windows_Portable.zip
-desktop-app/app/vendor/
-*.log
-.DS_Store
