@@ -1,9 +1,18 @@
 {
-  "name": "projecthub-desktop",
-  "productName": "ProjectHub",
+  "name": "flow-plan-portable-build",
   "version": "1.0.0",
-  "description": "ProjectHub Ultimate V1.0 · Gestión Integral de Proyectos",
-  "main": "main.js",
   "private": true,
-  "license": "GPL-3.0-only"
+  "description": "Herramientas para empaquetar Flow Plan V1.0 como aplicación portátil de Windows",
+  "scripts": {
+    "prepare:app": "python3 prepare-package.py",
+    "build:win": "node build-windows.js"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "chart.js": "4.4.0",
+    "chartjs-plugin-annotation": "3.0.1",
+    "electron": "45.8.2",
+    "jspdf": "2.5.1",
+    "puppeteer-core": "^26.3.0"
+  }
 }

@@ -8,8 +8,8 @@ const { packager } = require('@electron/packager');
 const ROOT = __dirname;
 const APP_DIR = path.join(ROOT, 'desktop-app');
 const DIST = path.join(ROOT, 'dist');
-const WINDOWS_APP = path.join(DIST, 'ProjectHub-win32-x64');
-const OUTPUT_ZIP = path.join(ROOT, 'ProjectHub_V1.0_Windows_Portable.zip');
+const WINDOWS_APP = path.join(DIST, 'Flow Plan-win32-x64');
+const OUTPUT_ZIP = path.join(ROOT, 'FlowPlan_V1.0_Windows_Portable.zip');
 const PYTHON = process.platform === 'win32' ? (process.env.PYTHON || 'python') : (process.env.PYTHON || 'python3');
 const electronVersion = require('electron/package.json').version;
 
@@ -21,7 +21,9 @@ async function main() {
   const generated = await packager({
     dir: APP_DIR,
     out: DIST,
-    name: 'ProjectHub',
+    name: 'Flow Plan',
+    executableName: 'Flow Plan',
+    icon: path.join(ROOT, 'assets', 'icon.ico'),
     platform: 'win32',
     arch: 'x64',
     electronVersion,
@@ -32,10 +34,10 @@ async function main() {
     appCopyright: 'CAQJ · GNU General Public License v3',
     win32metadata: {
       CompanyName: 'CAQJ',
-      ProductName: 'ProjectHub',
-      FileDescription: 'ProjectHub V1.0 · Gestión Integral de Proyectos',
-      OriginalFilename: 'ProjectHub.exe',
-      InternalName: 'ProjectHub',
+      ProductName: 'Flow Plan',
+      FileDescription: 'Flow Plan V1.0 · Gestión Integral de Proyectos',
+      OriginalFilename: 'Flow Plan.exe',
+      InternalName: 'FlowPlan',
       RequestedExecutionLevel: 'asInvoker'
     },
     derefSymlinks: true,
@@ -43,9 +45,9 @@ async function main() {
   });
 
   const appPath = generated.find((p) => p === WINDOWS_APP) || WINDOWS_APP;
-  const executable = path.join(appPath, 'ProjectHub.exe');
+  const executable = path.join(appPath, 'Flow Plan.exe');
   await fs.access(executable);
-  await fs.mkdir(path.join(appPath, 'ProjectHubData'), { recursive: true });
+  await fs.mkdir(path.join(appPath, 'FlowPlanData'), { recursive: true });
   await fs.copyFile(path.join(ROOT, 'README.md'), path.join(appPath, 'LEEME.md'));
   await fs.copyFile(path.join(ROOT, 'THIRD_PARTY_NOTICES.md'), path.join(appPath, 'AVISOS_DE_LICENCIAS.md'));
   await fs.copyFile(path.join(ROOT, 'LICENSE.txt'), path.join(appPath, 'LICENSE.txt'));
