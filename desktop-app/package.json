@@ -1,8 +1,8 @@
 {
   "name": "flow-plan-desktop",
   "productName": "Flow Plan",
-  "version": "1.0.1",
-  "description": "Flow Plan V1.0.1 · Gestión Integral de Proyectos",
+  "version": "1.0.0",
+  "description": "Flow Plan V1.0 · Gestión Integral de Proyectos",
   "main": "main.js",
   "private": true,
   "license": "GPL-3.0-only"
