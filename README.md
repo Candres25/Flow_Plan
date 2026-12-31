@@ -1,4 +1,4 @@
-# Flow Plan V1.0
+# Flow Plan V1.0.1
 
 Aplicación de escritorio portátil para planificar, controlar y documentar proyectos (antes **ProjectHub Ultimate**). Flow Plan reúne la ficha del proyecto, programación, costos, valor ganado, riesgos, cambios, entregables y notas en una sola interfaz. Esta distribución para Windows se ejecuta desde una carpeta extraída: no instala componentes ni requiere permisos de administrador.
 
@@ -6,7 +6,7 @@ Aplicación de escritorio portátil para planificar, controlar y documentar proy
 
 ## Descarga y uso en Windows
 
-1. Descarga el archivo `FlowPlan_V1.0_Windows_Portable.zip` desde la sección **Releases** y extrae todo su contenido a una carpeta escribible. No ejecutes el programa directamente dentro del ZIP.
+1. Descarga el archivo `FlowPlan_V1.0.1_Windows_Portable.zip` desde la sección **Releases** y extrae todo su contenido a una carpeta escribible. No ejecutes el programa directamente dentro del ZIP.
 2. Abre `Flow Plan.exe`. La primera ejecución crea la carpeta `FlowPlanData` junto al ejecutable para conservar los datos locales. Si vienes de ProjectHub y copias su carpeta `ProjectHubData` junto al nuevo ejecutable, Flow Plan la renombra a `FlowPlanData` y conserva tus datos.
 3. En **Proyectos**, elige la carpeta donde guardarás los archivos JSON del proyecto. Usa **Guardar como…** para crear un archivo y **Abrir** para cargar uno existente.
 4. Usa **Exportar** para crear una copia JSON independiente antes de importar, restablecer o reemplazar información.

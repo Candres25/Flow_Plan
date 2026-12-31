@@ -9,7 +9,7 @@ const ROOT = __dirname;
 const APP_DIR = path.join(ROOT, 'desktop-app');
 const DIST = path.join(ROOT, 'dist');
 const WINDOWS_APP = path.join(DIST, 'Flow Plan-win32-x64');
-const OUTPUT_ZIP = path.join(ROOT, 'FlowPlan_V1.0_Windows_Portable.zip');
+const OUTPUT_ZIP = path.join(ROOT, 'FlowPlan_V1.0.1_Windows_Portable.zip');
 const PYTHON = process.platform === 'win32' ? (process.env.PYTHON || 'python') : (process.env.PYTHON || 'python3');
 const electronVersion = require('electron/package.json').version;
 
@@ -30,12 +30,12 @@ async function main() {
     asar: true,
     overwrite: true,
     prune: true,
-    appVersion: '1.0.0',
+    appVersion: '1.0.1',
     appCopyright: 'CAQJ · GNU General Public License v3',
     win32metadata: {
       CompanyName: 'CAQJ',
       ProductName: 'Flow Plan',
-      FileDescription: 'Flow Plan V1.0 · Gestión Integral de Proyectos',
+      FileDescription: 'Flow Plan V1.0.1 · Gestión Integral de Proyectos',
       OriginalFilename: 'Flow Plan.exe',
       InternalName: 'FlowPlan',
       RequestedExecutionLevel: 'asInvoker'
