@@ -16,8 +16,8 @@ const EXPECTED = ['dashboard','ficha','hitos','curvaS','costos','cronograma','ka
 function wait(ms) { return new Promise((resolve) => setTimeout(resolve, ms)); }
 
 async function main() {
-  const testDirectory = await fsp.mkdtemp(path.join(os.tmpdir(), 'projecthub-test-'));
-  const userData = path.join(os.homedir(), '.config', 'ProjectHub V1.0 - Development');
+  const testDirectory = await fsp.mkdtemp(path.join(os.tmpdir(), 'flowplan-test-'));
+  const userData = path.join(os.homedir(), '.config', 'Flow Plan - Development');
   await fsp.mkdir(userData, { recursive: true });
   await fsp.writeFile(path.join(testDirectory, 'demo.json'), JSON.stringify({ ficha: { nombre: 'Proyecto de prueba', codigo: 'TST' }, edt: [{ id: 1 }] }), 'utf8');
   await fsp.writeFile(path.join(userData, 'desktop-preferences.json'), JSON.stringify({ projectDirectory: testDirectory }), 'utf8');
