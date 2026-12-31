@@ -1,8 +1,8 @@
 {
-  "name": "projecthub-desktop",
-  "productName": "ProjectHub",
+  "name": "flow-plan-desktop",
+  "productName": "Flow Plan",
   "version": "1.0.0",
-  "description": "ProjectHub Ultimate V1.0 · Gestión Integral de Proyectos",
+  "description": "Flow Plan V1.0 · Gestión Integral de Proyectos",
   "main": "main.js",
   "private": true,
   "license": "GPL-3.0-only"

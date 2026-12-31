@@ -1,6 +1,6 @@
 # Avisos de componentes de terceros
 
-ProjectHub V1.0 se distribuye bajo GNU GPL v3. La carpeta `licencias/` contiene los textos de licencia correspondientes a las bibliotecas y al runtime incluidos en el paquete Windows.
+Flow Plan V1.0 se distribuye bajo GNU GPL v3. La carpeta `licencias/` contiene los textos de licencia correspondientes a las bibliotecas y al runtime incluidos en el paquete Windows.
 
 | Componente | Versión incluida | Licencia | Proyecto |
 |---|---:|---|---|

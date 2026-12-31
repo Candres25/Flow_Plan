@@ -6,8 +6,12 @@ const fsp = require('node:fs/promises');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 
-const APP_NAME = 'ProjectHub V1.0';
-const DATA_FOLDER = 'ProjectHubData';
+const APP_NAME = 'Flow Plan';
+const DATA_FOLDER = 'FlowPlanData';
+// Carpeta de datos de las versiones anteriores (ProjectHub). Se renombra una sola vez para conservar
+// preferencias, carpeta de proyectos y almacenamiento local al actualizar a Flow Plan.
+const LEGACY_DATA_FOLDER = 'ProjectHubData';
+const WINDOW_ICON = path.join(__dirname, 'app', process.platform === 'win32' ? 'icon.ico' : 'icon.png');
 const PREFS_FILE = 'desktop-preferences.json';
 let mainWindow = null;
 let authorizedProjectDirectory = null;
@@ -15,14 +19,33 @@ let usedPortableStorage = true;
 
 const requestedDataDirectory = app.isPackaged
   ? path.join(path.dirname(process.execPath), DATA_FOLDER)
+  : path.join(app.getPath('appData'), 'Flow Plan - Development');
+const legacyDataDirectory = app.isPackaged
+  ? path.join(path.dirname(process.execPath), LEGACY_DATA_FOLDER)
   : path.join(app.getPath('appData'), 'ProjectHub V1.0 - Development');
 
 try {
-  fs.mkdirSync(requestedDataDirectory, { recursive: true });
-  app.setPath('userData', requestedDataDirectory);
+  if (!fs.existsSync(requestedDataDirectory) && fs.existsSync(legacyDataDirectory)) {
+    fs.renameSync(legacyDataDirectory, requestedDataDirectory);
+  }
+} catch (_) {
+  // Si no se puede renombrar, se sigue usando la carpeta anterior para no perder datos.
+}
+
+const dataDirectoryToUse = (!fs.existsSync(requestedDataDirectory) && fs.existsSync(legacyDataDirectory))
+  ? legacyDataDirectory
+  : requestedDataDirectory;
+
+try {
+  fs.mkdirSync(dataDirectoryToUse, { recursive: true });
+  app.setPath('userData', dataDirectoryToUse);
 } catch (error) {
   usedPortableStorage = false;
+  const legacyFallback = path.join(app.getPath('appData'), 'ProjectHub V1.0');
   const fallbackDirectory = path.join(app.getPath('appData'), APP_NAME);
+  try {
+    if (!fs.existsSync(fallbackDirectory) && fs.existsSync(legacyFallback)) fs.renameSync(legacyFallback, fallbackDirectory);
+  } catch (_) {}
   fs.mkdirSync(fallbackDirectory, { recursive: true });
   app.setPath('userData', fallbackDirectory);
 }
@@ -183,6 +206,7 @@ if (!singleInstance) {
       minWidth: 1050,
       minHeight: 680,
       title: APP_NAME,
+      icon: WINDOW_ICON,
       backgroundColor: '#eef2f8',
       autoHideMenuBar: true,
       show: false,
@@ -213,7 +237,7 @@ if (!singleInstance) {
         dialog.showMessageBox(mainWindow, {
           type: 'error',
           title: APP_NAME,
-          message: 'La vista de ProjectHub se cerró inesperadamente.',
+          message: 'La vista de Flow Plan se cerró inesperadamente.',
           detail: `Código: ${details.reason}. Reinicia la aplicación.`
         }).catch(() => {});
       }
@@ -224,12 +248,12 @@ if (!singleInstance) {
 
   app.whenReady().then(() => {
     app.setName(APP_NAME);
-    if (process.platform === 'win32') app.setAppUserModelId('com.caqj.projecthub');
+    if (process.platform === 'win32') app.setAppUserModelId('com.caqj.flowplan');
     if (!usedPortableStorage && app.isPackaged) {
       dialog.showMessageBox({
         type: 'warning',
         title: APP_NAME,
-        message: 'ProjectHub no pudo guardar datos junto al ejecutable.',
+        message: 'Flow Plan no pudo guardar datos junto al ejecutable.',
         detail: `Se utilizará el perfil de usuario de Windows. Para mantener los datos portátiles, mueve la carpeta a una ubicación con permiso de escritura.\n\n${app.getPath('userData')}`
       }).catch(() => {});
     }
